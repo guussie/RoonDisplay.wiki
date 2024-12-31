@@ -27,7 +27,7 @@ ssh into your Pi with the root account.
 
 Create a startup script:
 
-`nano /usr/local/bin/start-chromium.sh`
+   nano /usr/local/bin/start-chromium.sh
 
 Paste the following code:
 
