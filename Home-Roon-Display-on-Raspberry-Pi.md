@@ -26,18 +26,19 @@ ssh into your Pi with the root account.
 `apt install chromium-browser x11-xserver-utils unclutter xorg lightdm openbox accountsservice`
 
 Create a startup script:
+
 `nano /usr/local/bin/start-chromium.sh`
 
 Paste the following code:
 
-`#!/bin/bash
-sleep 10
-export DISPLAY=:0
-xset -dpms
-xset s off
-xset s noblank
-unclutter &
-chromium-browser --kiosk --disable-gpu --no-sandbox --no-first-run http://localhost:8080`
+`#!/bin/bash`
+`sleep 10`
+`export DISPLAY=:0`
+`xset -dpms`
+`xset s off`
+`xset s noblank`
+`unclutter &`
+`chromium-browser --kiosk --disable-gpu --no-sandbox --no-first-run http://localhost:8080`
 
 Make it executable:
 
