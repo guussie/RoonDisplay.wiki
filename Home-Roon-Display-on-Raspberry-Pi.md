@@ -22,12 +22,12 @@ Set up DietPi on the Raspberry Pi following online instructions.
 
 ssh into your Pi with the root account.
 
-`apt update`
-`apt install chromium-browser x11-xserver-utils unclutter xorg lightdm openbox accountsservice`
+    apt update
+    apt install chromium-browser x11-xserver-utils unclutter xorg lightdm openbox accountsservice
 
 Create a startup script:
 
-   nano /usr/local/bin/start-chromium.sh
+    nano /usr/local/bin/start-chromium.sh
 
 Paste the following code:
 
