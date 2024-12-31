@@ -31,17 +31,19 @@ Create a startup script:
 
 Paste the following code:
 
-`#!/bin/bash`
-`sleep 10`
-`export DISPLAY=:0`
-`xset -dpms`
-`xset s off`
-`xset s noblank`
-`unclutter &`
-`chromium-browser --kiosk --disable-gpu --no-sandbox --no-first-run http://localhost:8080`
+    #!/bin/bash
+    sleep 10
+    export DISPLAY=:0
+    xset -dpms
+    xset s off
+    xset s noblank
+    unclutter &
+    chromium-browser --kiosk --disable-gpu --no-sandbox --no-first-run http://localhost:8080
 
 Make it executable:
 
-`chmod +x /usr/local/bin/start-chromium.sh`
+    chmod +x /usr/local/bin/start-chromium.sh
+
+
 
 
