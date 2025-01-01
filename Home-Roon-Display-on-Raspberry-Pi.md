@@ -95,7 +95,7 @@ Create a kiosk user:
     useradd -m kiosk
     passwd kiosk  # Set a simple password
 
-Create the lighted data directory:
+Create the lightdm data directory:
 
     mkdir -p /var/lib/lightdm/data
     chown lightdm:lightdm /var/lib/lightdm/data
@@ -114,7 +114,7 @@ Restart everything:
     systemctl restart lightdm
     systemctl restart chromium-kiosk
 
-You should now see the Roon information on your screen.
+You should now see the Chrome kiosk, but it will not yet be showing the Roon information on your screen.
 
 ### Adding screen control for HomeKit
 
