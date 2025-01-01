@@ -118,6 +118,8 @@ You should now see the Chrome kiosk, but it will not yet be showing the Roon inf
 
 ### Adding screen control for HomeKit
 
+    apt install libraspberrypi-bin
+
 Create the following script:
 
     nano /usr/local/bin/display-control.sh
