@@ -19,7 +19,11 @@ Requirements:
 
 Create an SD card with DietPi.
 
-Set up DietPi on the Raspberry Pi following online instructions.
+Set up DietPi on the Raspberry Pi following online instructions. Make sure to enable I2C. Optionally activate Bluetooth.
+
+Setting up WiFi will reduce the number of cables.
+
+If you later want to connect a speaker or microphone, you also have to enable audio.
 
 ssh into your Pi with the root account.
 
@@ -178,5 +182,62 @@ You can now control the display with:
 
     /usr/local/bin/display-control.sh off  # Turn display off
     /usr/local/bin/display-control.sh on   # Turn display on
+
+
+***
+
+Install the BMP280 temperature sensor:
+
+Connect the BMP280 pins to your Raspberry Pi:
+
+    VCC/VIN → 3.3V (Pin 1)
+    GND → Ground (Pin 6)
+    SCL → GPIO 3/SCL (Pin 5)
+    SDA → GPIO 2/SDA (Pin 3)
+
+![image](https://github.com/user-attachments/assets/8da6fc58-c25d-481c-b327-daf78837c60d)
+
+    apt install python3-pip i2c-tools
+    pip3 install adafruit-circuitpython-bmp280
+
+To check if the sensor is properly connected you can run:
+
+    sudo i2cdetect -y 1
+
+Basic pythons script for reading temperature and pressure:
+
+    import board
+    import adafruit_bmp280
+    import time
+    
+    # Initialize I2C
+    i2c = board.I2C()  # uses board.SCL and board.SDA
+    bmp280 = adafruit_bmp280.Adafruit_BMP280_I2C(i2c)
+    
+    while True:
+        print("\nTemperature: %0.1f °C" % bmp280.temperature)
+        print("Pressure: %0.1f hPa" % bmp280.pressure)
+        time.sleep(2) 
+
+
+***
+Install Webhooks in HomeBridge or Hoobs.
+
+Configure the plugin with the following json entry:
+
+    {
+        "switches": [
+            {
+                "id": "roon_display",
+                "name": "Roon Display",
+                "on_url": "http://x.x.x.x:8080/display/on",
+                "off_url": "http://x.x.x.x:8080/display/off"
+            }
+        ]
+    }
+
+Replace x.x.x.x with the IP address of your HomeBridge server.
+
+
 
 
