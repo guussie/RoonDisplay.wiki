@@ -13,6 +13,7 @@ Requirements:
 - 7 inch DSI display for Raspberry Pi (AliExpress)
 - DietPi
 - With (a lot of) help from Claude.ai
+- Optional: a BMP280 sensor or other temperature sensor
 
 ### Set up
 
