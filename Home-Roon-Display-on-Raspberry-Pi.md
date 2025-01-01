@@ -23,6 +23,10 @@ Set up DietPi on the Raspberry Pi following online instructions. Make sure to en
 
 Setting up WiFi will reduce the number of cables.
 
+Enable the Pi's backlight service by adding this line to /boot/config.txt:
+
+    dtoverlay=rpi-backlight
+
 If you later want to connect a speaker or microphone, you also have to enable audio.
 
 ssh into your Pi with the root account.
